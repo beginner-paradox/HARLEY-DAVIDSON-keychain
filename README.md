@@ -34,7 +34,7 @@ Runs from about 4.5 V to 5 V. The recommended supply is **3 x AAA cells (4.5 V)*
 
 ## Bill of materials
 
-Full list with footprints and DigiKey part numbers: [`BOM.csv`](BOM.csv).
+Full list with footprints and DigiKey part numbers: [`BOM.csv`](bom.csv).
 
 | Ref | Qty | Part | Notes | Price (USD) |
 |---|---|---|---|---|
