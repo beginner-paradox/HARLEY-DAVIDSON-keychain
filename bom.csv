@@ -1,0 +1,14 @@
+Ref,Qty,Value,KiCad footprint,Description,Suggested part,DigiKey part number,Unit price USD (qty 1),Notes
+U1,1,TLC555,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,CMOS 555 timer (astable clock),TI TLC555CDR,296-1336-1-ND,~0.82,"Use a CMOS 555, not a plain NE555, for reliable 4.5 V operation"
+U2,1,CD4017B,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,Decade counter (one output high at a time),TI CD4017BM96,296-25940-1-ND,~0.55,Any CD4017B in SOIC-16 works
+D1-D10,10,Orange LED,LED_SMD:LED_0805_2012Metric,Orange LED 0805,Any orange 0805 LED,search "LED orange 0805" on DigiKey,FILL IN,Pin 1 = cathode
+R1,1,1k,Resistor_SMD:R_0805_2012Metric,Timing resistor,Any 1 kOhm 0805 resistor,search on DigiKey,FILL IN,
+R2,1,100k,Resistor_SMD:R_0805_2012Metric,Timing resistor,Any 100 kOhm 0805 resistor,search on DigiKey,FILL IN,
+R3,1,330,Resistor_SMD:R_0805_2012Metric,Shared LED current-limit resistor,Any 330 Ohm 0805 resistor,search on DigiKey,FILL IN,Use 220 Ohm for brighter or 470 Ohm for dimmer LEDs
+C1,1,4.7uF,Capacitor_SMD:C_0805_2012Metric,Timing capacitor,4.7 uF 0805 X5R/X7R (10 V or more),search on DigiKey,FILL IN,Use 2.2 uF for a faster chase
+C2,1,10nF,Capacitor_SMD:C_0805_2012Metric,555 control-pin capacitor,10 nF 0805,search on DigiKey,FILL IN,
+C3-C4,2,100nF,Capacitor_SMD:C_0805_2012Metric,Supply decoupling,100 nF 0805,search on DigiKey,FILL IN,One for each chip
+J1,1,Conn_01x02,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Battery connector,2-pin 2.54 mm header,search on DigiKey,FILL IN,Pin 1 = +, pin 2 = GND
+SW1,1,SW_SPDT,Button_Switch_SMD:SW_SPDT_PCM12,Slide power switch,C&K PCM12SMTR or equivalent PCM12 footprint,search on DigiKey,FILL IN,Optional but recommended
+BT1,1,3 x AAA holder,off-board,Battery holder with leads (4.5 V),Any 3 x AAA holder with wire leads,search on DigiKey,FILL IN,Solder the leads to J1; 3 AAA cells are not included
+PCB,1,50 x 59.5 mm,2 layers 1.6 mm,Shield-shaped keychain board,JLCPCB (black mask / white silkscreen),n/a,FILL IN,Add the PCB price from your JLCPCB order
