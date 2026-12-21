@@ -1,7 +1,8 @@
 # Shield Chaser Keychain
 
 <!-- 3D RENDER GOES HERE: View -> 3D Viewer -> Edit -> Copy 3D Image, upload it to the Hack Club CDN, then paste the link below -->
-![3D render of the keychain](PASTE_3D_RENDER_CDN_LINK_HERE)
+<img width="1337" height="754" alt="image" src="https://github.com/user-attachments/assets/7f252653-7848-4abd-bd18-2b62051c2b92" />
+
 
 A shield-shaped PCB keychain with ten orange LEDs that chase around the border. There is **no microcontroller**: a 555 timer makes a steady clock and a CD4017 counter turns each clock tick into "light the next LED". It is a small first project for learning schematics, PCB layout, silkscreen art and hand soldering in KiCad.
 
@@ -57,9 +58,12 @@ Prices are DigiKey list prices for a quantity of 1 and change often, so check th
 ## Schematic and PCB
 
 <!-- Take screenshots, upload them to the Hack Club CDN and paste the links -->
-![Schematic]
+<img width="1193" height="838" alt="image" src="https://github.com/user-attachments/assets/efd0c573-2094-4a22-8958-e5393e4fbdbd" />
 
-![PCB layout](PASTE_PCB_CDN_LINK_HERE)
+
+
+<img width="520" height="585" alt="image" src="https://github.com/user-attachments/assets/743956be-ad82-4aec-b367-a41b7403963a" />
+
 
 ## Build notes
 
