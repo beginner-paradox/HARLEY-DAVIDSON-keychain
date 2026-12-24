@@ -8,6 +8,8 @@ A shield-shaped PCB keychain with ten orange LEDs that chase around the border. 
 
 Based on the Hack Club LED chaser guide (555 timer + CD4017 counter).
 
+Playable link : https://pcbviewer.app/s/ek6o5ob3
+
 ## How it works
 
 - **U1 (TLC555)** runs as an astable oscillator. R1, R2 and C1 set the speed: f = 1.44 / ((R1 + 2 x R2) x C1), about 1.5 steps per second (one lap in about 6.6 s).
