@@ -1,96 +1,44 @@
-# Shield Chaser Keychain
+# Harley-Davidson LED keychain
 
-<!-- 3D RENDER GOES HERE: View -> 3D Viewer -> Edit -> Copy 3D Image, upload it to the Hack Club CDN, then paste the link below -->
-<img width="1337" height="754" alt="image" src="https://github.com/user-attachments/assets/7f252653-7848-4abd-bd18-2b62051c2b92" />
+<img width="1337" height="754" alt="3D view of the keychain" src="https://github.com/user-attachments/assets/7f252653-7848-4abd-bd18-2b62051c2b92" />
 
+I made this shield-shaped keychain in KiCad using Hack Club's LED chaser guide. I placed 10 orange LEDs around the edge and kept the rest of the components on the back so the logo stands out.
 
-A shield-shaped PCB keychain with ten orange LEDs that chase around the border. There is **no microcontroller**: a 555 timer makes a steady clock and a CD4017 counter turns each clock tick into "light the next LED". It is a small first project for learning schematics, PCB layout, silkscreen art and hand soldering in KiCad.
+I used a TLC555 timer to set the speed and a CD4017 counter to light up the LEDs one by one. It runs on 3 AAA batteries.
 
-Based on the Hack Club LED chaser guide (555 timer + CD4017 counter).
+[View my PCB in 3D](https://pcbviewer.app/s/ek6o5ob3) / [Build journal](JOURNAL.md) / [Gerbers](Gerbers.zip)
 
-Playable link : https://pcbviewer.app/s/ek6o5ob3
+## Cost
 
-## How it works
+I estimated the parts for one keychain at **USD 6.65** using DigiKey prices. With [JLCPCB's starting price](https://jlcpcb.com/help/article/how-do-i-place-an-order) for 5 boards, that's **USD 8.65** before batteries, shipping and taxes.
 
-- **U1 (TLC555)** runs as an astable oscillator. R1, R2 and C1 set the speed: f = 1.44 / ((R1 + 2 x R2) x C1), about 1.5 steps per second (one lap in about 6.6 s).
-- **U2 (CD4017)** moves a single "high" output from Q0 to Q9 on each clock edge, then wraps back to Q0, so only one LED is lit at a time.
-- **D1-D10** sit along the border on the front. All ten cathodes share one net (`LED_K`) and one resistor, **R3**, because only one LED is on at once.
-- **SW1** switches the battery so the keychain does not drain in a pocket.
-- Everything except the LEDs sits on the back, so the front stays clean for the silkscreen art.
+| Ref | Part | Qty | Each (USD) | Total (USD) |
+|---|---|---:|---:|---:|
+| U1 | TLC555 timer | 1 | 0.82 | 0.82 |
+| U2 | CD4017 counter | 1 | 0.78 | 0.78 |
+| D1-D10 | Orange LED | 10 | 0.109 | 1.09 |
+| R1 | 1 kOhm | 1 | 0.10 | 0.10 |
+| R2 | 100 kOhm | 1 | 0.11 | 0.11 |
+| R3 | 330 Ohm | 1 | 0.10 | 0.10 |
+| C1 | 4.7 uF | 1 | 0.12 | 0.12 |
+| C2 | 10 nF | 1 | 0.10 | 0.10 |
+| C3-C4 | 100 nF | 2 | 0.10 | 0.20 |
+| J1 | 2-pin header | 1 | 0.12 | 0.12 |
+| SW1 | Slide switch | 1 | 1.28 | 1.28 |
+| BT1 | 3 x AAA holder | 1 | 1.83 | 1.83 |
+| PCB | 5 bare PCBs | 1 | 2.00 | 2.00 |
+| | **Total** | | | **8.65** |
 
-## Power
-
-Runs from about 4.5 V to 5 V. The recommended supply is **3 x AAA cells (4.5 V)** in a holder plugged into J1 (pin 1 = +, pin 2 = GND). A USB power bank or a 5 V supply also works on the desk. A single CR2032 (3 V) is too weak for this design.
-
-## Board
-
-| | |
-|---|---|
-| Size | 50 mm x 59.5 mm |
-| Layers | 2 |
-| Thickness | 1.6 mm |
-| Solder mask / silkscreen | Black / white |
-| Surface finish | Lead-free HASL (ENIG optional for a gold key ring pad) |
-| Key ring hole | 4 mm hole with a 6 mm ring |
-| Design tool | KiCad |
-
-## Bill of materials
-
-Full list with footprints and DigiKey part numbers: [`BOM.csv`](bom.csv).
-
-| Ref | Qty | Part | Notes | Price (USD) |
-|---|---|---|---|---|
-| U1 | 1 | TLC555CDR (SOIC-8) | DigiKey 296-1336-1-ND | ~0.82 |
-| U2 | 1 | CD4017BM96 (SOIC-16) | DigiKey 296-25940-1-ND | ~0.55 |
-| D1-D10 | 10 | Orange LED, 0805 | | FILL IN |
-| R1 | 1 | 1 kOhm, 0805 | | FILL IN |
-| R2 | 1 | 100 kOhm, 0805 | | FILL IN |
-| R3 | 1 | 330 Ohm, 0805 | | FILL IN |
-| C1 | 1 | 4.7 uF, 0805 | | FILL IN |
-| C2 | 1 | 10 nF, 0805 | | FILL IN |
-| C3, C4 | 2 | 100 nF, 0805 | | FILL IN |
-| J1 | 1 | 2-pin header, 2.54 mm | | FILL IN |
-| SW1 | 1 | SPDT slide switch (PCM12 footprint) | Optional | FILL IN |
-| - | 1 | 3 x AAA battery holder | Not on the PCB | FILL IN |
-| | | **Parts total** | | **FILL IN** |
-| | | **PCB (JLCPCB, 5 boards)** | | **FILL IN** |
-
-Prices are DigiKey list prices for a quantity of 1 and change often, so check them before you order.
+[Full BOM with part numbers and footprints](bom.csv)
 
 ## Schematic and PCB
 
-<!-- Take screenshots, upload them to the Hack Club CDN and paste the links -->
-<img width="1193" height="838" alt="image" src="https://github.com/user-attachments/assets/efd0c573-2094-4a22-8958-e5393e4fbdbd" />
+<img width="1193" height="838" alt="LED chaser schematic" src="https://github.com/user-attachments/assets/efd0c573-2094-4a22-8958-e5393e4fbdbd" />
 
+<img width="520" height="585" alt="Shield-shaped PCB layout" src="https://github.com/user-attachments/assets/743956be-ad82-4aec-b367-a41b7403963a" />
 
+## AI use
 
-<img width="520" height="585" alt="image" src="https://github.com/user-attachments/assets/743956be-ad82-4aec-b367-a41b7403963a" />
+I used AI to understand a few errors that showed up during DRC in KiCad, then worked through the steps to fix them.
 
-
-## Build notes
-
-1. Check for shorts first with a multimeter between +5V and GND (it should not beep).
-2. Solder the back side first: small passives, then the two chips (check pin 1 on each).
-3. Flip the board and solder the 10 LEDs, checking each cathode mark.
-4. Solder J1 and SW1 last, then connect the battery holder.
-5. Power on: one LED should light and the light should step around the border.
-
-| Symptom | Likely cause |
-|---|---|
-| Nothing lights | Flat or reversed battery, switch off, or a missing power joint |
-| One LED stays lit | 555 not oscillating: check pins 2, 6, 7 and the C1 / R2 joints |
-| Several LEDs lit | CLK inhibit (pin 13) or reset (pin 15) not tied to GND |
-| Chase skips an LED | Bad solder joint on that LED or its via |
-| Wrong speed | Change C1 (smaller = faster) or R2 |
-| LEDs too dim or bright | Change R3 (220 Ohm brighter, 470 Ohm dimmer) |
-| One LED never lights | It is in backwards: reflow it the other way |
-
-## Files
-
-- `keychain.kicad_pro`, `keychain.kicad_sch`, `keychain.kicad_pcb`: KiCad project
-- `Gerbers.zip`: manufacturing files for JLCPCB
-- `BOM.csv`: bill of materials
-
-## Notice
-
-The silkscreen artwork imitates a well-known motorcycle brand logo and is made **for personal use only**. That logo is a trademark of its owner. Do not sell or distribute boards with this artwork.
+The Harley-Davidson logo belongs to its owner. This design is for personal use only. Please don't sell or distribute boards with this artwork.
