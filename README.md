@@ -40,5 +40,3 @@ I estimated the parts for one keychain at **USD 6.65** using DigiKey prices. Wit
 ## AI use
 
 I used AI to understand a few errors that showed up during DRC in KiCad, then worked through the steps to fix them.
-
-The Harley-Davidson logo belongs to its owner. This design is for personal use only. Please don't sell or distribute boards with this artwork.
